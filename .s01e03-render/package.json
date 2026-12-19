@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "mdsvex": "^1.2.0",
+    "svelte": "^5.62.0",
+    "vite": "^8.4.4"
+  }
+}

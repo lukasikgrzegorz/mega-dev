@@ -1,0 +1,53 @@
+---
+layout: runbook
+title: '#4471 — two causes of swapped booking dates'
+owner: support desk
+status: reviewed
+reviewed: 2026-12-19
+signature: 'v1.eyJzdWIiOiI4ODY2IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTc3MDQyNDMsImV4cCI6MTc5Nzc5MDY0M30.QV6WasTZGbyyEPvYctebVm_K4G_3LTqNi72tc-uDH9g'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+</script>
+
+[The original incident](/kb/incidents/4471) put all wrong-date reports in one queue.
+The export shows two causes that need separate fixes:
+
+- **Shared parser.** It reads numeric dates month first, even for tenants whose
+  locale writes the day first. In a day-first locale, `07/04/2026` should mean
+  7 April. A month-first parser reads it as 4 July.
+- **Booking v3 hint.** The date input says `MM/DD/YYYY`. A day-first tenant's
+  customer can follow that hint and enter `04/07/2026` for 7 April, but the
+  form parses it as 4 July according to the tenant's locale.
+
+## What the export shows
+
+The table counts each report ID once, using the tenant's locale, form version
+and report channel to assign a cause. The intake tags are shown for comparison.
+The desk's one-day-move notes flag reports for follow-up within their assigned
+group. The export does not establish a separate cause for those reports.
+
+<CauseTable ticket={4471} />
+
+## How reports reached the queue
+
+<QueueTimeline ticket={4471} />
+
+## Engineering resolution
+
+Engineering closed #4471 on 5 October. The shared parser fix handles
+day-first input for EU locales ([issue #1](https://github.com/lukasikgrzegorz/mega-s01e03-what-it-shows/issues/1)).
+The booking v3 hint was marked won't fix because the form was retired
+([issue #2](https://github.com/lukasikgrzegorz/mega-s01e03-what-it-shows/issues/2)).
+
+For new reports, check the tenant locale and form version, then establish
+whether the reporter followed a displayed format or supplied a date that
+the shared parser read in the wrong order. Send those reports to their
+respective issues. If the behavior is unclear, record the entered date,
+displayed hint and resulting date before merging.
+
+<RenderStamp signature={metadata.signature} />
