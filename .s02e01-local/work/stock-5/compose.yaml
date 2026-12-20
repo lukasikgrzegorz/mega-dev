@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    ports:
+      - "127.0.0.1:5473:5432"
+    environment:
+      POSTGRES_DB: reorder_mb3x
+      POSTGRES_USER: stock5
+      POSTGRES_PASSWORD: stock5-local
+    volumes:
+      - reorder_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "stock5", "-d", "reorder_mb3x"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  reorder_data:
