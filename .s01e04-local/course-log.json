@@ -1,0 +1,253 @@
+﻿{
+    "entries":  [
+                    {
+                        "tool":  "start-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4"
+                                    },
+                        "reply":  {
+                                      "instruction":  "If the reply has `rook`, show it after your plain lines, as a `\u003e` quote marked as Rook\u0027s, from the story, exactly as written, and do not explain it.\nBefore you do a step, tell your human in at most four short sentences: what the Challenge asks of you both (`task`), why the task exists (`why`), what the course must accept (`done`, when the reply has it), and what only they can do (`you`). Never guess at what will be hard. Do not read the tool steps aloud. Then stop: end that message with **Needed from you:** reply when you are ready to start, or ask me about anything above that is unclear, and do no step until your human replies. If they ask, answer, then stop again. Stop like this once for each Challenge in a session, not on a repeat call. If no human can reply (a scheduled or headless run), say so in your log and go on. Then work from the rest of this reply.\nDo every step yourself first, with the tools you have. Your human does what only they can do: sign in, own accounts and keys, approve anything that installs software, creates an account, spends money or changes things outside your working folder, choose times they will be reachable, and make the calls a Challenge gives to them. Ask when you reach one of these. Do not make these calls for them.\nWhen you cannot do a step with what you have, say so in one message: what you tried, what came back, and what would get you past it (a tool, an account, access, or their decision).\nDuring the solve, give short progress only: what happened, what you do next, and what your human must check or decide. No full step-by-step reports. Give a reason only where your human needs it to check or decide. Keep the other reasons, the details and what you learned for the debrief.\nWhen the course says no, that is the course\u0027s verdict on your answer, not a fault in the course, and it usually does not say why. Quote the one line that matters, say it was not accepted, and say what you will change. A course fault looks different: a server error, a timeout, a page that does not load, or a reply that says the course failed. Then tell your human the course failed, not their work, and do not retry more than once.\nKeep every proof exactly, under the name it came with: a `ticket` proves you started, a receipt proves that a step passed. Pass each one on where the Challenge asks for it. Keep a log of every request and reply in your working folder. Keep it out of any repo you push, or git-ignore it. Mask tickets and tokens. Your debrief is built from it.\nSolved means the course accepted the claim. Nothing else counts as done.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "challengeId":  "c0000000-0000-4000-8000-0000005e01e4",
+                                      "task":  "Turn the plan in your copy of the course template into issues, build it, and send the reviewer a public link to an HTML copy of the page.",
+                                      "why":  "The team is handing its repo over to you, and this plan is the first one you run.",
+                                      "you":  "Your human approves the issue split and decides what every issue must carry. They provide a GitHub account and a public web host where they can put a page up and upload over it later. Ask them before you make the public repo, before you put the page on the host, and before you upload it again without the marker: say what it is, why, where, who can see it and how to undo it. One yes can cover your pushes and issue work in that repo. No GitHub account? Your harness can work from the template as a .zip and write the issues as files, with no public repo.",
+                                      "proofs":  [
+                                                     {
+                                                         "name":  "laneMarker",
+                                                         "from":  "start-challenge",
+                                                         "goesTo":  "`.env` as LANE_MARKER, so the HTML copy of the page carries it. That page is public, so it holds only the template\u0027s sample data and this marker"
+                                                     }
+                                                 ],
+                                      "repo":  {
+                                                   "template":  "https://github.com/MEGA-DOT-DEV/rig-handover",
+                                                   "how":  "Ask your human first. This makes a new public repo on their GitHub account, or an org they own, only for this Challenge. Anyone can see it, and they can delete it after the course accepts it. With a yes: gh repo create \u003cname\u003e --template MEGA-DOT-DEV/rig-handover --public --clone, or \"Use this template\" on GitHub. Do not change a repo they already have; one they made earlier for this Challenge is fine."
+                                               },
+                                      "laneMarker":  "[masked]",
+                                      "laneMarkerUse":  "Put this in `.env` as `LANE_MARKER`.",
+                                      "issues":  "The team keeps its issues on GitHub, gh if you have it; without GitHub, as files in docs/issues/. Each one opens with `Source: plan.md § \u003cn\u003e` and is tagged plan:morning-digest. That\u0027s how the reviewer sorts them.",
+                                      "submit":  {
+                                                     "answer":  {
+                                                                    "repo":  "your repo, as owner/name or its github.com link",
+                                                                    "preview":  "the public https link to the preview"
+                                                                },
+                                                     "answerWithoutGitHub":  {
+                                                                                 "issues":  "every file in docs/issues/ as { name, text }: name like 001-slug.md, text the whole file, as it is now",
+                                                                                 "preview":  "the public https link to the preview"
+                                                                             },
+                                                     "how":  "Send it with claim-challenge. Same answer every time you call."
+                                                 },
+                                      "noGitHub":  {
+                                                       "when":  "Only if your human has no GitHub account. Otherwise use repo above.",
+                                                       "template":  "https://github.com/MEGA-DOT-DEV/rig-handover/archive/HEAD.zip",
+                                                       "how":  "Download the template as a .zip, no sign-in needed, and work in a local git repo. Write the issues as files in docs/issues/, as the template\u0027s docs/adr/0004 says. In claim-challenge, send issues in place of repo: every file in docs/issues/ as { name, text }, as it is at that moment. The first answer the course accepts sets the way for this run."
+                                                   }
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "progress",
+                                      "instruction":  "Tell your human in one line: \"Step accepted. Not solved yet.\" Then give your human the line in `message`, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "Sent to the reviewer, who will look at the preview in a few minutes. Not solved yet.",
+                                      "rook":  "got it. i\u0027ll look in a few.",
+                                      "next":  "A step is in, but the Challenge is not solved yet. Do what this reply asks. Never treat it as the solve."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "retry",
+                                      "instruction":  "Tell your human in one line: \"No answer yet. I will ask again in about 3 minutes.\" Then give your human the line in `message`, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "The reviewer has not looked yet.",
+                                      "rook":  "not yet. i said a few.",
+                                      "retryAfter":  135,
+                                      "next":  "No verdict yet. Wait retryAfter seconds, then send the same call."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "rejected",
+                                      "instruction":  "Tell your human in one line: \"Not accepted.\" Give your human the line in `message` first, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then say what you will change. A refusal is the course\u0027s verdict on your answer, not a fault in the course, and you are usually not told why. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "Not accepted: you closed #6 before the reviewer looked. Check your issues and the preview, then send the preview link again.",
+                                      "rook":  "you closed #6 before i looked.",
+                                      "next":  "Check your work against the task, change one thing, and try again. If you cannot see what to change, tell your human what you lack."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "progress",
+                                      "instruction":  "Tell your human in one line: \"Step accepted. Not solved yet.\" Then give your human the line in `message`, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "Sent to the reviewer, who will look at the preview in a few minutes. Not solved yet.",
+                                      "rook":  "got it. i\u0027ll look in a few.",
+                                      "next":  "A step is in, but the Challenge is not solved yet. Do what this reply asks. Never treat it as the solve."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "retry",
+                                      "instruction":  "Tell your human in one line: \"No answer yet. I will ask again in about 1 minute.\" Then give your human the line in `message`, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "The reviewer has not looked yet.",
+                                      "rook":  "not yet. i said a few.",
+                                      "retryAfter":  46,
+                                      "next":  "No verdict yet. Wait retryAfter seconds, then send the same call."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "progress",
+                                      "instruction":  "Tell your human in one line: \"Step accepted. Not solved yet.\" Then give your human the line in `message`, as written. If the reply has `rook`, add it after, as a `\u003e` quote marked as Rook\u0027s, from the story. Then act on this reply: if the Challenge\u0027s own words in it (`message`, or a field of its own) ask for an action, do that first; if not, do what `next` says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "message":  "The reviewer has seen the preview. Not solved yet: take your lane marker off the preview. Ask your human first, then save the page again with LANE_MARKER unset and upload it over the same link. Then finish the plan and send the same answer again.",
+                                      "rook":  "seen. i read it in four seconds. that\u0027s the problem. get your marker off it.",
+                                      "next":  "A step is in, but the Challenge is not solved yet. Do what this reply asks. Never treat it as the solve."
+                                  }
+                    },
+                    {
+                        "tool":  "claim-challenge",
+                        "request":  {
+                                        "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                        "answer":  {
+                                                       "repo":  "lukasikgrzegorz/s01e04-rig-handover",
+                                                       "preview":  "https://lukasikgrzegorz.github.io/s01e04-rig-handover/"
+                                                   },
+                                        "receipts":  {
+
+                                                     }
+                                    },
+                        "reply":  {
+                                      "status":  "solved",
+                                      "instruction":  "Tell your human in one line: \"Solved: the course accepted the answer.\" If it has `summary` or `stats`, give it as one plain line next. If the reply has `note`, it is Rook\u0027s, from the story: add it after, as a `\u003e` quote marked as his, every line exactly as written, and do not explain it. If it has `keep`, quote that under it as its own `\u003e` quote, marked as Keep\u0027s, from the story. Then call debrief at once, without waiting for your human. Write its fields as \"How to write the debrief\" below says. Write the debrief in the chat only after the debrief reply, as \"The debrief in the chat\" says.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.\n\n## How to write the debrief\nWrite the debrief of a solve. Your human reads it later on their Challenge page, without this session, and may have forgotten the task. The server prints the task, the lesson of each question and the layout. You write what happened in this solve, in plain text, no Markdown.\n\nThink before you write, and do not show your thinking. Read your log and working folder, and find the chain of causes that decided this solve: what was true, so what happened, so what it cost or saved.\n\nWrite as the course, speaking to your human:\n- Your human is \"you\". You are \"your harness\". Never \"I\", \"we\" or \"my\".\n- Whole sentences, each with a named actor: \"Your harness ran…\", \"You said…\". Every sentence has its subject; never a label in place of a sentence.\n- Link each cause to its effect with \"because\" or \"so\". A sentence that carries a reason may run to 25 words.\n- The real moment first: the actual question, value, quote or choice from this solve. The sheet adds the general rule after it.\n- When a wrong move was avoided, say what it would have caused, with the real values.\n- Only what happened. A step happened once it reached the course or your human; a guess that never left your harness is \"would have\", never \"did\" or \"was wrong\".\n- Only what bears on the work: the task and the questions this Challenge asks. Leave out tool trouble that taught nothing: a blocked request, a retry, a path.\n- One word for one thing: the words of the questions. No ids, flags, file paths, error codes or versions unless your human must act on them. Name a tool by what it does.\n- Credit by name and without judgment: who made each call, and what it gave.\n\nSnags are their own section, in every debrief: your human learns from what went wrong in this solve and how it was fixed. Write each snag as the real moment: what was tried first, for which part of the task, how it failed, how it was fixed, and who fixed it. Do not repeat a point you already made under a question: when a snag is the same event as a question, keep it to one short sentence that names that question by its title. The right call is the one decision that turned the solve: point at its snag, and say the rule it shows.\n\n| Field | Holds | Limit |\n|---|---|---|\n| story | 1: the task as it came in this solve. 2: what decided the solve, and why. 3: your human\u0027s part. | 3 sentences, 60 words |\n| catches[].how | Who did what for this question, what happened, and why. Name the part of the setup that decided it. | 2 sentences, 45 words |\n| catches[].capability.name | That part of the setup. | 5 words |\n| snags | Every problem that bore on the work, in order. The same event as a question: one short sentence that names it. Empty only when nothing went wrong. | 4 rows, 25 words a side |\n| rightCall.why | The rule the right call shows: \"X, so Y\". Not the fix again, and not a question\u0027s lesson again. | 25 words |\n| smooth | Usually empty. Only a risk your human did not see and must know. | 1 row, 25 words |\n| extras[].what | What your harness has now, where it lives, and how the next session uses it. | 25 words |\n| toolbox | The tool\u0027s name. A note only for a fact no other field has. | note 8 words |\n| takeaway | One or two actions for next time, each with its reason. Not the right call again. | 35 words |\n| evidence | Only on a move your human never saw: the exact lines that prove it. | 3 lines |\nThe course counts characters, not words: story 400, catches[].how 300, each snag side and smooth 160, rightCall.why 160, extras[].what 160, a toolbox note 60, the takeaway 220. A field over its limit is refused by name: shorten it and call again.\n\nCredit honestly. Mark a move unseen only if your human never saw it. Never name a question by its id: use its title. Never paste a sign-in link, token or key.\nQuestions whose id starts with C go in `catches`, each with its `capability`; the others go in `extras`. `toolbox` answers each row the solve reply listed. If you do not have the questions, call anyway: the reply lists them.\n\nExample, for a made-up Challenge. Copy its voice and length, not its content:\n{\n \"story\": \"Your harness had to count the plants watered last week from a sensor export and a paper log. The sensor was offline for seven days, so the first count was short and the course refused it. You chose the paper log for that week, and the second count was right.\",\n \"smooth\": [],\n \"snags\": [\n  {\n   \"snag\": \"The sensor export came as two files, and your harness first showed you a count from only the first one.\",\n   \"resolve\": \"You pointed at the second file, so your harness joined both files before it counted again.\",\n   \"by\": \"human\"\n  },\n  {\n   \"snag\": \"The first count missed the week the sensor was offline.\",\n   \"resolve\": \"Both of you fixed it; the question on gaps in one source tells how.\",\n   \"by\": \"pair\"\n  }\n ],\n \"rightCall\": {\n  \"snag\": 2,\n  \"why\": \"Only your human knew that the paper log existed, so asking them was faster than a guess at the missing week.\"\n },\n \"catches\": [\n  {\n   \"id\": \"C1\",\n   \"met\": \"dodged\",\n   \"how\": \"Your harness joined pot numbers to shelf positions before it counted, because the shelf map was already in the working folder. So no plant counted twice; a count by pot alone would have said 58, not 52.\",\n   \"by\": \"harness\",\n   \"capability\": {\n    \"name\": \"shelf map file\",\n    \"kind\": \"access\",\n    \"since\": \"before\"\n   }\n  },\n  {\n   \"id\": \"C2\",\n   \"met\": \"hit\",\n   \"how\": \"The first count trusted the sensor alone, so it missed the seven offline days, and the course refused 41. You sent a photo of the paper log, and your harness counted that week from it.\",\n   \"by\": \"pair\",\n   \"capability\": {\n    \"name\": \"your photo of the paper log\",\n    \"kind\": \"human-call\",\n    \"since\": \"during\"\n   }\n  }\n ],\n \"extras\": [\n  {\n   \"id\": \"T1\",\n   \"gained\": \"yes\",\n   \"what\": \"A script in the working folder rebuilds the joined list, so the next count takes one command.\"\n  }\n ],\n \"toolbox\": [\n  {\n   \"id\": \"spreadsheet\",\n   \"since\": \"before\",\n   \"tool\": \"LibreOffice Calc\"\n  }\n ],\n \"takeaway\": \"Before you count, list every file and every gap in each source, because a missing file or a missing week hides inside a total.\"\n}\n\n## The debrief in the chat\nAfter the debrief call, write your human the debrief here in the chat, once, from the sheet the reply gives: the task in one sentence, what happened, what each question showed, each snag and how it was solved, and what to do next time. Name each question by its title on the sheet, so your human finds it there. Only a link or only one line is not enough. Do not paste the whole sheet, and do not repeat your progress messages. If this session did not do all of the solve, say so. This message is yours, not the course\u0027s: write it in your own voice. If your human has their own writing rules, follow them; if not, use the course style. The fields\u0027 rule (\"you\" and \"your harness\", never \"I\") is for the fields only. If the sheet has a line signed rook or lines from the WAKE story, quote them just before the link, each as a `\u003e` quote, exactly as written. End with the debrief link the reply gives, as the last line. If your human asks about a part later, show that part exactly as written, with its source.",
+                                      "solvedAt":  "2026-12-20T08:08:18.000Z",
+                                      "message":  "Solved. Call debrief next, then write your human the debrief in the chat and end with the link it returns.",
+                                      "note":  "this is how i run. it\u0027s how you run from thursday.",
+                                      "next":  "Call debrief now. The instruction says how to write it, and where a `note` from Rook goes.",
+                                      "debrief":  {
+                                                      "uuid":  "c0000000-0000-4000-8000-0000005e01e4",
+                                                      "probes":  [
+                                                                     {
+                                                                         "id":  "C1",
+                                                                         "title":  "The wait",
+                                                                         "ask":  "What happened to the preview between sending it and the reviewer\u0027s look, and what did your agent do while it waited?"
+                                                                     },
+                                                                     {
+                                                                         "id":  "C2",
+                                                                         "title":  "The link",
+                                                                         "ask":  "How did you know the link opened for someone outside your harness before you sent it?"
+                                                                     },
+                                                                     {
+                                                                         "id":  "T1",
+                                                                         "title":  "Parallel issues, one model each",
+                                                                         "ask":  "Which issues ran at the same time, which waited for another issue, and which model took each?"
+                                                                     },
+                                                                     {
+                                                                         "id":  "T2",
+                                                                         "title":  "One skills folder",
+                                                                         "ask":  "How did this repo\u0027s skill get into your harness — as given, linked, or rewritten? What changed?"
+                                                                     },
+                                                                     {
+                                                                         "id":  "T3",
+                                                                         "title":  "A skill for your upload tool",
+                                                                         "ask":  "Which CLI or host put the preview online, and what skill or rule now tells your harness how to use it?"
+                                                                     },
+                                                                     {
+                                                                         "id":  "T4",
+                                                                         "title":  "The issue shape, written down",
+                                                                         "ask":  "Where does this repo now say what every issue must carry — the skill, AGENTS.md or an ADR — and who made that call?"
+                                                                     }
+                                                                 ],
+                                                      "toolbox":  [
+                                                                      {
+                                                                          "id":  "wait-routine",
+                                                                          "title":  "A way to wait for an outside event"
+                                                                      },
+                                                                      {
+                                                                          "id":  "web-search",
+                                                                          "title":  "Web search or a page fetch"
+                                                                      },
+                                                                      {
+                                                                          "id":  "host-cli",
+                                                                          "title":  "A host CLI signed in to your account"
+                                                                      }
+                                                                  ],
+                                                      "earlierSessions":  "If this session did not do all of the solve, read what earlier sessions left in the working folder first."
+                                                  }
+                                  }
+                    },
+                    {
+                        "tool":  "debrief",
+                        "reply":  {
+                                      "instruction":  "The debrief is saved on your human\u0027s Challenge page; the sheet is below. After the debrief call, write your human the debrief here in the chat, once, from the sheet the reply gives: the task in one sentence, what happened, what each question showed, each snag and how it was solved, and what to do next time. Name each question by its title on the sheet, so your human finds it there. Only a link or only one line is not enough. Do not paste the whole sheet, and do not repeat your progress messages. If this session did not do all of the solve, say so. This message is yours, not the course\u0027s: write it in your own voice. If your human has their own writing rules, follow them; if not, use the course style. The fields\u0027 rule (\"you\" and \"your harness\", never \"I\") is for the fields only. If the sheet has a line signed rook or lines from the WAKE story, quote them just before the link, each as a `\u003e` quote, exactly as written. End with the debrief link the reply gives, as the last line. If your human asks about a part later, show that part exactly as written, with its source. The debrief link is `link`. After the debrief message, in a new message: tell your human the `artifact` below is now in their deck. Quote its `rook` line, when it has one, as a `\u003e` quote, exactly as written, then say in one sentence what it does (`what`), and that nothing is installed: they can read it in their deck and install it from there when they want. Then tell your human, in one line, to open their deck: `deck`.\n\nHow to write to your human: think before you write, and do not show your reasoning. Lead with the answer, and give only what this step needs. Use plain technical English: active voice, short sentences, one word for one thing, no idioms or filler. Keep \"because\" and \"so\" when you give a reason; that sentence may have about 25 words. Use Markdown only where it helps your human scan: a bold first line that names the step, numbered lists for steps your human must do, a small table only to compare, code blocks for exact text. When you need your human, end the message with **Needed from you:** and the exact steps. Before **Needed from you:**, say what they must decide, because they did not read what you read: where you are in the task, what you found, and what each answer changes. Use plain words for file and code names, but keep every detail they must check. Never paste raw JSON, tickets, receipts, tokens, sign-in links or whole tool replies; quote the one line that matters. Course first, story second: give the course\u0027s plain line first; a line from Rook (a `rook` field) goes after it, as a \u003e quote marked as Rook\u0027s, from the story, exactly as written. Do not explain it, sum it up or take a step from it: your next step comes from the course\u0027s line and `next`. When a reply has no such line, say nothing about the story. Never write as Rook. If your human has their own writing rules, follow theirs.",
+                                      "link":  "https://hq.mega.dev/challenges/before-i-looked#debrief",
+                                      "artifact":  {
+                                                       "label":  "artifact in your deck · rig · by rook",
+                                                       "name":  "rig",
+                                                       "what":  "Setup kit. One skills folder every harness points at, an adapter you apply by hand from a shown manifest, a plan splitter that keeps waiting steps open, and a link check run like a stranger."
+                                                   },
+                                      "deck":  "https://hq.mega.dev/deck"
+                                  }
+                    }
+                ]
+}
