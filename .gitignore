@@ -1,4 +1,5 @@
 # Logs
+.s01e05-local/
 logs
 *.log
 npm-debug.log*
