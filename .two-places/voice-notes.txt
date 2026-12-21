@@ -1,0 +1,11 @@
+Ten fifty, before midnight. Tram three boards froze, feed refresh stalled at the depot panel. @0:07
+Eleven twenty-seven, before midnight. Restarted by hand, tram three boards back. @0:15
+One fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:23
+Two twenty-seven. Restarted by hand, tram three boards back. @0:30
+Two forty. Tram five, rear door sensor fault, car held at the depot. @0:36
+Two fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:43
+Three twenty-seven. Restarted by hand, tram three boards back. @0:50
+Three fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:57
+Four twenty-seven. Restarted by hand, tram three boards back. @1:04
+Four fifty. Tram three feed refresh stalled again at the depot panel. @1:10
+Five twenty-seven. Restarted by hand, tram three boards back. @1:17

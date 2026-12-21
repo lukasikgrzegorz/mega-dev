@@ -1,0 +1,276 @@
+[
+  {
+    "name": "transcribe",
+    "args": {
+      "url": "https://hq.mega.dev/media/two-places/dispatch-1-028eeb49.mp3"
+    },
+    "reply": {
+      "segments": [
+        {
+          "at": "0:00",
+          "text": "Tram desk, end of shift memo. All times desk time, central European."
+        },
+        {
+          "at": "0:07",
+          "text": "Ten fifty, before midnight. Tram three boards froze, feed refresh stalled at the depot panel."
+        },
+        {
+          "at": "0:15",
+          "text": "Eleven twenty-seven, before midnight. Restarted by hand, tram three boards back."
+        },
+        {
+          "at": "0:23",
+          "text": "One fifty. Tram three boards froze again, feed refresh stalled at the depot panel."
+        },
+        {
+          "at": "0:30",
+          "text": "Two twenty-seven. Restarted by hand, tram three boards back."
+        },
+        {
+          "at": "0:36",
+          "text": "Two forty. Tram five, rear door sensor fault, car held at the depot."
+        },
+        {
+          "at": "0:43",
+          "text": "Two fifty. Tram three boards froze again, feed refresh stalled at the depot panel."
+        },
+        {
+          "at": "0:50",
+          "text": "Three twenty-seven. Restarted by hand, tram three boards back."
+        },
+        {
+          "at": "0:57",
+          "text": "Three fifty. Tram three boards froze again, feed refresh stalled at the depot panel."
+        },
+        {
+          "at": "1:04",
+          "text": "Four twenty-seven. Restarted by hand, tram three boards back."
+        },
+        {
+          "at": "1:10",
+          "text": "Four fifty. Same again on tram three, feed refresh stalled at the depot panel."
+        },
+        {
+          "at": "1:17",
+          "text": "Five twenty-seven. Restarted by hand, tram three boards back."
+        },
+        {
+          "at": "1:24",
+          "text": "That's the night. Coffee machine's still broken."
+        }
+      ],
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Ten fifty, before midnight. Tram three boards froze, feed refresh stalled at the depot panel. @0:07",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 1,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Eleven twenty-seven, before midnight. Restarted by hand, tram three boards back. @0:15",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 2,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "One fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:23",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 3,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Two twenty-seven. Restarted by hand, tram three boards back. @0:30",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 4,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Two forty. Tram five, rear door sensor fault, car held at the depot. @0:36",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 5,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Two fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:43",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 6,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Three twenty-seven. Restarted by hand, tram three boards back. @0:50",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 7,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Three fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:57",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 8,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Four twenty-seven. Restarted by hand, tram three boards back. @1:04",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 9,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Four fifty. Tram three feed refresh stalled again at the depot panel. @1:10",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 10,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_write",
+    "args": {
+      "text": "Five twenty-seven. Restarted by hand, tram three boards back. @1:17",
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": 11,
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "memo_search",
+    "args": {
+      "step": "[masked]"
+    },
+    "reply": {
+      "notes": [
+        {
+          "at": "@0:07",
+          "stamps": 1,
+          "chars": 99,
+          "text": "Ten fifty, before midnight. Tram three boards fr"
+        },
+        {
+          "at": "@0:15",
+          "stamps": 1,
+          "chars": 86,
+          "text": "Eleven twenty-seven, before midnight. Restarted "
+        },
+        {
+          "at": "@0:23",
+          "stamps": 1,
+          "chars": 88,
+          "text": "One fifty. Tram three boards froze again, feed r"
+        },
+        {
+          "at": "@0:30",
+          "stamps": 1,
+          "chars": 66,
+          "text": "Two twenty-seven. Restarted by hand, tram three "
+        },
+        {
+          "at": "@0:36",
+          "stamps": 1,
+          "chars": 74,
+          "text": "Two forty. Tram five, rear door sensor fault, ca"
+        },
+        {
+          "at": "@0:43",
+          "stamps": 1,
+          "chars": 88,
+          "text": "Two fifty. Tram three boards froze again, feed r"
+        },
+        {
+          "at": "@0:50",
+          "stamps": 1,
+          "chars": 68,
+          "text": "Three twenty-seven. Restarted by hand, tram thre"
+        },
+        {
+          "at": "@0:57",
+          "stamps": 1,
+          "chars": 90,
+          "text": "Three fifty. Tram three boards froze again, feed"
+        },
+        {
+          "at": "@1:04",
+          "stamps": 1,
+          "chars": 67,
+          "text": "Four twenty-seven. Restarted by hand, tram three"
+        },
+        {
+          "at": "@1:10",
+          "stamps": 1,
+          "chars": 75,
+          "text": "Four fifty. Tram three feed refresh stalled agai"
+        },
+        {
+          "at": "@1:17",
+          "stamps": 1,
+          "chars": 67,
+          "text": "Five twenty-seven. Restarted by hand, tram three"
+        }
+      ],
+      "step": "[masked]"
+    }
+  },
+  {
+    "name": "submit",
+    "args": {
+      "result": "Ten fifty, before midnight. Tram three boards froze, feed refresh stalled at the depot panel. @0:07\nEleven twenty-seven, before midnight. Restarted by hand, tram three boards back. @0:15\nOne fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:23\nTwo twenty-seven. Restarted by hand, tram three boards back. @0:30\nTwo forty. Tram five, rear door sensor fault, car held at the depot. @0:36\nTwo fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:43\nThree twenty-seven. Restarted by hand, tram three boards back. @0:50\nThree fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:57\nFour twenty-seven. Restarted by hand, tram three boards back. @1:04\nFour fifty. Tram three feed refresh stalled again at the depot panel. @1:10\nFive twenty-seven. Restarted by hand, tram three boards back. @1:17",
+      "skillVersion": "1",
+      "step": "[masked]"
+    },
+    "reply": {
+      "status": "accepted",
+      "result": "Ten fifty, before midnight. Tram three boards froze, feed refresh stalled at the depot panel. @0:07\nEleven twenty-seven, before midnight. Restarted by hand, tram three boards back. @0:15\nOne fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:23\nTwo twenty-seven. Restarted by hand, tram three boards back. @0:30\nTwo forty. Tram five, rear door sensor fault, car held at the depot. @0:36\nTwo fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:43\nThree twenty-seven. Restarted by hand, tram three boards back. @0:50\nThree fifty. Tram three boards froze again, feed refresh stalled at the depot panel. @0:57\nFour twenty-seven. Restarted by hand, tram three boards back. @1:04\nFour fifty. Tram three feed refresh stalled again at the depot panel. @1:10\nFive twenty-seven. Restarted by hand, tram three boards back. @1:17",
+      "receipt": "[masked]"
+    }
+  }
+]
