@@ -1,0 +1,4 @@
+course.local.jsonl
+ntfy.local.txt
+*.sqlite*
+approvals.local.json
